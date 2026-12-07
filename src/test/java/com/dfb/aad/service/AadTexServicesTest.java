@@ -64,6 +64,7 @@ class AadTexServicesTest {
         Product first = createProduct("10.00");
         Product second = createProduct("25.00");
         try {
+            BigDecimal totalBefore = saleService.getTotalSalesByStore(store.id());
             List<SaleDetail> details = List.of(
                     SaleDetail.builder().productId(first.id()).quantity(1).unitPrice(first.price()).build(),
                     SaleDetail.builder().productId(second.id()).quantity(2).unitPrice(second.price()).build());
@@ -71,7 +72,8 @@ class AadTexServicesTest {
             assertNotNull(sale.id());
             assertEquals(0, new BigDecimal("60.00").compareTo(sale.total()));
             assertEquals(2, sales.countDetails(sale.id()));
-            assertEquals(0, new BigDecimal("60.00").compareTo(saleService.getTotalSalesByStore(store.id())));
+            assertEquals(0, totalBefore.add(new BigDecimal("60.00"))
+                    .compareTo(saleService.getTotalSalesByStore(store.id())));
         } finally {
             stores.delete(store.id());
             products.delete(first.id());
