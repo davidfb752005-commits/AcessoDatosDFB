@@ -5,7 +5,6 @@ import com.dfb.aad.model.SaleDetail;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.SimpleJdbcCall;
-import org.springframework.jdbc.core.SqlParameter;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
@@ -13,7 +12,6 @@ import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
-import java.sql.Types;
 import java.util.List;
 
 @Repository
@@ -33,9 +31,7 @@ public class SaleRepository implements CrudRepository<Sale, Integer> {
         this.jdbcTemplate = jdbcTemplate;
         this.calculateTotalCall = new SimpleJdbcCall(jdbcTemplate)
                 .withSchemaName("public")
-                .withFunctionName("calcular_total_ventas_tienda")
-                .withoutProcedureColumnMetaDataAccess()
-                .declareParameters(new SqlParameter("p_id_tienda", Types.INTEGER));
+                .withFunctionName("calcular_total_ventas_tienda");
     }
 
     @Override
