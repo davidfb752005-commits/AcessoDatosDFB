@@ -2,8 +2,8 @@ spring:
   application:
     name: RA2_ACT1
 
-  database:
-    url: jdbc:postgresql://localhost:5432/aadtex_db?ssl=false&currentSchema=public
-    username: aadtex_user
-    password: aadtex_pass
-    driver-class-name: org.postgresql.Driver
+database:
+  url: jdbc:postgresql://localhost:5432/aadtex_db?ssl=false&currentSchema=public
+  username: aadtex_user
+  password: aadtex_pass
+  driver-class-name: org.postgresql.Driver
