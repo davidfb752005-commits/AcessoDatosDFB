@@ -13,11 +13,10 @@ import java.sql.SQLException;
 public class SaleService {
  private final PostgresqlDriver db;
  private final StoreRepository stores;
- private final SaleRepository productsUnused;
  private final SaleRepository sales;
 
  public SaleService(PostgresqlDriver db,StoreRepository stores,ProductRepository products,SaleRepository sales) {
-  this.db=db; this.stores=stores; this.productsUnused=sales; this.sales=sales;
+  this.db=db; this.stores=stores; this.sales=sales;
  }
 
  public Sale processSale(Integer storeId,List<SaleDetail> details) {
