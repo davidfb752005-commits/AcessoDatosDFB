@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: RA2_ACT2
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aadtex_db
+    username: aadtex_user
+    password: aadtex_pass
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      separator: "@@"
+
