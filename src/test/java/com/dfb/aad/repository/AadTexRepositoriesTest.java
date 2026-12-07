@@ -70,6 +70,7 @@ class AadTexRepositoriesTest {
         String sku = "SKU-" + UUID.randomUUID().toString().substring(0, 12);
         Product product = products.create(Product.builder().sku(sku).name("Producto venta")
                 .price(new BigDecimal("10.00")).build());
+        BigDecimal totalBefore = sales.calculateTotalSalesByStore(store.id());
         Sale sale = sales.create(Sale.builder().storeId(store.id()).total(new BigDecimal("10.00")).build());
         try {
             assertNotNull(sales.findById(sale.id()));
@@ -78,7 +79,8 @@ class AadTexRepositoriesTest {
                     .total(new BigDecimal("15.00")).build();
             assertTrue(sales.update(changed));
             assertEquals(0, new BigDecimal("15.00").compareTo(sales.findById(sale.id()).total()));
-            assertEquals(0, new BigDecimal("15.00").compareTo(sales.calculateTotalSalesByStore(store.id())));
+            assertEquals(0, totalBefore.add(new BigDecimal("15.00"))
+                    .compareTo(sales.calculateTotalSalesByStore(store.id())));
             assertTrue(sales.delete(sale.id()));
             assertNull(sales.findById(sale.id()));
         } finally {
